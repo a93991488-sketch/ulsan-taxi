@@ -3,128 +3,192 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#0d2146" />
   <title>울산 개인택시 장거리·대절 예약</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-      background: linear-gradient(180deg, #071329 0%, #0d2248 55%, #071329 100%);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      background: linear-gradient(180deg, #0d2146 0%, #0a1b3a 48%, #08142c 100%);
       color: #ffffff;
       min-height: 100vh;
+      min-height: 100svh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 14px;
+      word-break: keep-all;
     }
+
     .card {
       width: 100%;
       max-width: 420px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(130, 180, 255, 0.28);
+      background: linear-gradient(180deg, #172b50 0%, #152645 55%, #101c32 100%);
+      border: 1px solid rgba(122, 152, 200, 0.32);
       border-radius: 28px;
-      padding: 32px 24px 28px;
+      padding: 25px 20px 21px;
       text-align: center;
-      backdrop-filter: blur(12px);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
     }
+
     .badge {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 7px;
-      padding: 7px 14px;
+      height: 28px;
+      padding: 0 12px;
       border-radius: 999px;
-      border: 1px solid rgba(86, 173, 255, 0.55);
-      background: rgba(34, 118, 255, 0.16);
-      color: #cde6ff;
-      font-size: 13px;
+      border: 1px solid rgba(110, 146, 206, 0.62);
+      background: #1b3767;
+      color: #cfe4ff;
+      font-size: 12px;
       font-weight: 700;
-      margin-bottom: 18px;
+      letter-spacing: -0.1px;
+      line-height: 1;
+      margin-bottom: 15px;
     }
     .dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: #42a5ff;
-      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #63a4f6;
+      box-shadow: 0 0 8px rgba(99, 164, 246, 0.85);
+      flex: none;
     }
+
     h1 {
-      font-size: 30px;
-      font-weight: 900;
+      font-size: 31px;
+      font-weight: 800;
       letter-spacing: -0.6px;
+      line-height: 1.2;
       margin-bottom: 8px;
+      color: #ffffff;
     }
+
     .sub {
-      font-size: 15px;
-      color: #c7d7f0;
-      line-height: 1.5;
-      margin-bottom: 14px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #c5d4ee;
+      letter-spacing: -0.2px;
+      line-height: 1.4;
+      margin-bottom: 9px;
     }
+
     .highlight {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
-      color: #ffe885;
-      margin-bottom: 24px;
+      color: #ffd633;
+      letter-spacing: -0.3px;
+      line-height: 1.35;
+      margin-bottom: 17px;
     }
+
     .tags {
       display: flex;
-      gap: 8px;
+      flex-wrap: nowrap;
       justify-content: center;
-      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
       margin-bottom: 26px;
     }
     .tag {
-      font-size: 12px;
-      color: #d8e8ff;
-      border: 1px solid rgba(110, 170, 255, 0.35);
-      background: rgba(12, 34, 72, 0.7);
-      padding: 6px 11px;
+      white-space: nowrap;
+      flex: none;
+      font-size: 13px;
+      font-weight: 500;
+      color: #dfe9f8;
+      line-height: 1.15;
+      border: 1px solid rgba(120, 150, 195, 0.45);
+      background: #1b2c4a;
+      padding: 5px 9px;
       border-radius: 999px;
     }
+
     .btn {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
       width: 100%;
-      padding: 18px 20px;
       border-radius: 18px;
-      font-size: 18px;
+      color: #ffffff;
+      font-size: 17px;
       font-weight: 800;
+      letter-spacing: -0.3px;
       text-decoration: none;
-      margin-bottom: 14px;
+      -webkit-tap-highlight-color: transparent;
       transition: transform 0.12s ease, opacity 0.12s ease;
     }
     .btn:active { transform: scale(0.98); opacity: 0.92; }
+    .btn svg { flex: none; display: block; }
+
     .btn-call {
-      background: linear-gradient(135deg, #2575fc 0%, #1a58d8 100%);
-      color: #ffffff;
-      box-shadow: 0 8px 24px rgba(37, 117, 252, 0.38);
+      height: 53px;
+      gap: 9px;
+      background: linear-gradient(180deg, #2d78f0 0%, #2165d8 100%);
+      box-shadow: 0 8px 24px rgba(37, 117, 252, 0.36);
+      margin-bottom: 16px;
     }
+    .btn-call svg { width: 20px; height: 20px; }
+
     .btn-talk {
-      background: linear-gradient(135deg, #03c75a 0%, #02a64a 100%);
-      color: #ffffff;
-      box-shadow: 0 8px 24px rgba(3, 199, 90, 0.32);
+      flex-direction: column;
+      gap: 5px;
+      padding: 10px 14px 10px;
+      background: linear-gradient(180deg, #29b16f 0%, #199b5d 100%);
+      box-shadow: 0 8px 24px rgba(3, 199, 90, 0.28);
     }
-    .btn small {
+    .btn-talk .btn-main {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      line-height: 1.15;
+    }
+    .btn-talk .btn-main svg { width: 19px; height: 19px; }
+    .btn-talk small {
       display: block;
-      font-size: 13px;
-      font-weight: 500;
-      opacity: 0.92;
-      margin-top: 2px;
-      word-break: keep-all;
-      text-wrap: pretty;
-    }
-    .btn-text { text-align: left; line-height: 1.25; }
-    .icon { font-size: 24px; line-height: 1; }
-    .footer {
-      margin-top: 18px;
       font-size: 12px;
-      color: #8fa6cc;
-      line-height: 1.5;
+      font-weight: 500;
+      letter-spacing: -0.2px;
+      line-height: 1.25;
+      color: rgba(255, 255, 255, 0.88);
+      text-align: center;
+    }
+
+    .footer {
+      margin-top: 17px;
+      font-size: 11.5px;
+      font-weight: 400;
+      color: #93a3be;
+      letter-spacing: -0.1px;
+      line-height: 1.65;
+    }
+
+    @media (max-width: 340px) {
+      .card { padding: 22px 14px 22px; }
+      h1 { font-size: 26px; }
+      .sub { font-size: 12px; }
+      .highlight { font-size: 13px; }
+      .tags { gap: 5px; }
+      .tag { font-size: 12px; padding: 5px 6px; }
+      .btn { font-size: 16px; }
+      .btn-talk small { font-size: 11px; }
+      .footer { font-size: 11px; }
     }
   </style>
 </head>
 <body>
   <main class="card">
-    <div class="badge"><span class="dot"></span>전국 장거리 전문</div>
+    <div class="badge"><span class="dot" aria-hidden="true"></span>전국 장거리 전문</div>
     <h1>울산 개인택시</h1>
     <p class="sub">개인택시 14년 경력 · 2026 그랜저 GN7</p>
     <p class="highlight">울산에서 전국 어디든 편안하게 모십니다</p>
@@ -135,26 +199,22 @@
       <span class="tag">서울·경기·전국</span>
     </div>
 
-    <a class="btn btn-call" href="tel:01093991488">
-      <span class="icon">📞</span>
-      <span class="btn-text">
-        전화 연결
-        <small>터치하면 바로 전화 앱으로 연결됩니다</small>
-      </span>
+    <a class="btn btn-call" href="tel:01093991488" aria-label="바로 전화 걸기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span>바로 전화 걸기</span>
     </a>
 
-    <a class="btn btn-talk" href="https://talk.naver.com/WJ926JB">
-      <span class="icon">💬</span>
-      <span class="btn-text">
-        톡톡 문의하기
-        <small>운행 중 부재 시 날짜·출발지를 남겨 주세요</small>
+    <a class="btn btn-talk" href="https://talk.naver.com/WJ926JB" aria-label="톡톡 문의하기">
+      <span class="btn-main">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+        <span>톡톡 문의하기</span>
       </span>
+      <small>운행 중 부재 시 톡톡으로 남겨 주세요</small>
     </a>
 
     <p class="footer">
-      전화를 못 받을 시 톡톡으로 남겨 주세요<br />
-      카드 · 현금 · 모바일 결제 가능<br />
-      ULSAN PRIVATE TAXI
+      전화를 못 받을 시 톡톡으로 날짜·출발지를 남겨 주세요<br />
+      카드 · 현금 · 모바일 결제 가능 · ULSAN PRIVATE TAXI
     </p>
   </main>
 </body>
