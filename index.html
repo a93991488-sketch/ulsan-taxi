@@ -139,28 +139,29 @@
     }
     .btn-call svg { width: 20px; height: 20px; }
 
-    .btn-talk {
+    .btn-kakao {
       flex-direction: column;
       gap: 5px;
       padding: 10px 14px 10px;
-      background: linear-gradient(180deg, #29b16f 0%, #199b5d 100%);
-      box-shadow: 0 8px 24px rgba(3, 199, 90, 0.28);
+      background: linear-gradient(180deg, #FEE500 0%, #F4D800 100%);
+      box-shadow: 0 8px 24px rgba(254, 229, 0, 0.26);
+      color: #191919;
     }
-    .btn-talk .btn-main {
+    .btn-kakao .btn-main {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 9px;
       line-height: 1.15;
     }
-    .btn-talk .btn-main svg { width: 19px; height: 19px; }
-    .btn-talk small {
+    .btn-kakao .btn-main svg { width: 20px; height: 20px; }
+    .btn-kakao small {
       display: block;
       font-size: 12px;
-      font-weight: 500;
+      font-weight: 600;
       letter-spacing: -0.2px;
       line-height: 1.25;
-      color: rgba(255, 255, 255, 0.88);
+      color: rgba(25, 25, 25, 0.78);
       text-align: center;
     }
 
@@ -181,7 +182,7 @@
       .tags { gap: 4px; }
       .tag { padding: 5px 6px; }
       .btn { font-size: 16px; }
-      .btn-talk small { font-size: 11px; }
+      .btn-kakao small { font-size: 11px; }
       .footer { font-size: 11px; }
     }
   </style>
@@ -204,16 +205,16 @@
       <span>바로 전화 걸기</span>
     </a>
 
-    <a class="btn btn-talk" href="https://talk.naver.com/WJ926JB" aria-label="톡톡 문의하기">
+    <a class="btn btn-kakao" href="https://open.kakao.com/o/sep0wP3i" target="_blank" rel="noopener noreferrer" aria-label="카톡 문의하기">
       <span class="btn-main">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
-        <span>톡톡 문의하기</span>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 3C6.48 3 2 6.55 2 11c0 2.46 1.4 4.66 3.6 6.13L4.5 21l4.36-2.18c1 .27 2.05.43 3.14.43 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg>
+        <span>카톡 문의하기</span>
       </span>
-      <small>운행 중 부재 시 톡톡으로 남겨 주세요</small>
+      <small>운행 중 부재 시 카톡으로 남겨 주세요</small>
     </a>
 
     <p class="footer">
-      전화를 못 받을 시 톡톡으로 날짜·출발지를 남겨 주세요<br />
+      전화를 못 받을 시 카톡으로 날짜·출발지를 남겨 주세요<br />
       카드 · 현금 · 모바일 결제 가능 · ULSAN PRIVATE TAXI
     </p>
   </main>
